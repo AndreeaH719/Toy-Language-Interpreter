@@ -25,10 +25,12 @@ public class view {
 
             System.out.print("choose: ");
 
-            int choice = scanner.nextInt();
-            if(choice == 4) break;
+
 
             try{
+                int choice = scanner.nextInt();
+                if(choice == 4) break;
+
                 IStmt program = switch(choice)
                 {
                     case 1 -> Examples.EX1;
@@ -46,6 +48,7 @@ public class view {
             }catch(Exception e)
             {
                 System.out.println("invalid option");
+                scanner.nextLine();
             }
         }
     }
