@@ -17,4 +17,10 @@ public class BoolTypeTest {
     {
         assertEquals(new BoolType(), new BoolType());
     }
+
+    @Test
+    void different_types()
+    {
+        assertNotEquals(new IntType(), new BoolType());
+    }
 }

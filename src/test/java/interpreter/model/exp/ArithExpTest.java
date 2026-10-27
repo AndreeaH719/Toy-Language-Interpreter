@@ -6,6 +6,7 @@ import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.MyDictionary;
+import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.Test;
@@ -24,6 +25,14 @@ public class ArithExpTest {
         IExp e = new ArithExp(ArithOp.DIV, num(1), num(0));
         var ex = assertThrows(ExpressionException.class, () -> e.eval(symTable));
         assertEquals("division by zero", ex.getMessage());
+    }
+
+    @Test
+    void wrong_operand()
+    {
+        IExp exp = new ArithExp(ArithOp.ADD, new ValueExp(new BoolValue(true)), new ValueExp(new IntValue(81)));
+
+        assertThrows(ExpressionException.class, () ->exp.eval(symTable));
     }
 
 }

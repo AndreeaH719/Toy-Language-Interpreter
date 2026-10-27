@@ -25,8 +25,6 @@ public class view {
 
             System.out.print("choose: ");
 
-
-
             try{
                 int choice = scanner.nextInt();
                 if(choice == 4) break;

@@ -40,7 +40,7 @@ public class LogicExpTest {
     @Test
     void wrong_var()
     {
-        IExp exp = new LogicExp(LogicOp.AND, new ValueExp(new IntValue(5)), new ValueExp(new BoolValue(true)));
+        IExp exp = new LogicExp(LogicOp.AND, new ValueExp(new IntValue(81)), new ValueExp(new BoolValue(true)));
         assertThrows(ExpressionException.class, () -> exp.eval(symTable));
     }
 }
