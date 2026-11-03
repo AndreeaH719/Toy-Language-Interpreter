@@ -1,6 +1,8 @@
 package interpreter.model.adt;
 
 import java.util.HashMap;
+import java.util.Map;
+
 import interpreter.exceptions.ADTException;
 
 public class MyDictionary<K, V> implements IDictionary<K,V>{
@@ -30,8 +32,22 @@ public class MyDictionary<K, V> implements IDictionary<K,V>{
     public void update(K key, V value) throws ADTException
     {
         if(!dictionary.containsKey(key))
-            throw new ADTException(("Key not defined."));
+            throw new ADTException("Key not defined.");
         dictionary.replace(key, value);
+    }
+
+    @Override
+    public void remove(K key) throws ADTException
+    {
+        if(!dictionary.containsKey(key))
+            throw new ADTException("Key not defined.");
+        dictionary.remove(key);
+
+    }
+
+    public Map<K, V> toMap()
+    {
+        return Map.copyOf(dictionary);
     }
 
     @Override

@@ -19,7 +19,7 @@ public class ControllerTest {
     private static PrgState run(IStmt program) throws MyException {
         PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(),
                 new MyList<>(), program);
-        new Controller(new Repository(state), false).allStep(); // display off
+        new Controller(new Repository(state), false).allStep();
         return state;
     }
     @Test

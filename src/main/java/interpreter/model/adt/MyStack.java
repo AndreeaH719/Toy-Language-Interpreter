@@ -12,6 +12,11 @@ public class MyStack<T> implements IStack<T>{
         return stack.pop();
     }
     @Override public boolean isEmpty() { return stack.isEmpty(); }
+    @Override
+    public List<T> toList()
+    {
+        return List.copyOf(stack);
+    }
     @Override public String toString() { return stack.toString(); }
 
 }
