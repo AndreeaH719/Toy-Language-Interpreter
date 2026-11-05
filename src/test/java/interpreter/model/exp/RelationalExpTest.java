@@ -1,0 +1,104 @@
+package interpreter.model.exp;
+
+import interpreter.exceptions.ExpressionException;
+import interpreter.exceptions.MyException;
+import interpreter.model.adt.MyDictionary;
+import interpreter.model.value.BoolValue;
+import interpreter.model.value.IntValue;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class RelationalExpTest {
+    @Test
+    void ltTest() throws MyException
+    {
+        IExp exp = new RelationalExp(RelOp.LT, new ValueExp(new IntValue(81)),new ValueExp(new IntValue(90)));
+        assertEquals(new BoolValue(true), exp.eval(new MyDictionary<>()));
+    }
+
+    @Test
+    void ltTestFalse() throws MyException
+    {
+        IExp exp = new RelationalExp(RelOp.LT, new ValueExp(new IntValue(81)),new ValueExp(new IntValue(0)));
+        assertNotEquals(new BoolValue(true), exp.eval(new MyDictionary<>()));
+    }
+
+    @Test
+    void leTest() throws MyException
+    {
+        IExp exp = new RelationalExp(RelOp.LE, new ValueExp(new IntValue(81)),new ValueExp(new IntValue(90)));
+        assertEquals(new BoolValue(true), exp.eval(new MyDictionary<>()));
+    }
+
+    @Test
+    void leTestFalse() throws MyException
+    {
+        IExp exp = new RelationalExp(RelOp.LE, new ValueExp(new IntValue(81)),new ValueExp(new IntValue(9)));
+        assertNotEquals(new BoolValue(true), exp.eval(new MyDictionary<>()));
+    }
+
+    @Test
+    void eqTest() throws MyException
+    {
+        IExp exp = new RelationalExp(RelOp.EQ, new ValueExp(new IntValue(81)),new ValueExp(new IntValue(81)));
+        assertEquals(new BoolValue(true), exp.eval(new MyDictionary<>()));
+    }
+
+    @Test
+    void eqTestFalse() throws MyException
+    {
+        IExp exp = new RelationalExp(RelOp.EQ, new ValueExp(new IntValue(81)),new ValueExp(new IntValue(8)));
+        assertNotEquals(new BoolValue(true), exp.eval(new MyDictionary<>()));
+    }
+
+    @Test
+    void neTest() throws MyException
+    {
+        IExp exp = new RelationalExp(RelOp.NE, new ValueExp(new IntValue(81)),new ValueExp(new IntValue(90)));
+        assertEquals(new BoolValue(true), exp.eval(new MyDictionary<>()));
+    }
+
+    @Test
+    void neTestFalse() throws MyException
+    {
+        IExp exp = new RelationalExp(RelOp.NE, new ValueExp(new IntValue(90)),new ValueExp(new IntValue(90)));
+        assertNotEquals(new BoolValue(true), exp.eval(new MyDictionary<>()));
+    }
+
+    @Test
+    void gtTest() throws MyException
+    {
+        IExp exp = new RelationalExp(RelOp.GT, new ValueExp(new IntValue(100)),new ValueExp(new IntValue(90)));
+        assertEquals(new BoolValue(true), exp.eval(new MyDictionary<>()));
+    }
+
+    @Test
+    void gtTestFalse() throws MyException
+    {
+        IExp exp = new RelationalExp(RelOp.GT, new ValueExp(new IntValue(10)),new ValueExp(new IntValue(90)));
+        assertNotEquals(new BoolValue(true), exp.eval(new MyDictionary<>()));
+    }
+
+    @Test
+    void geTest() throws MyException
+    {
+        IExp exp = new RelationalExp(RelOp.GE, new ValueExp(new IntValue(231)),new ValueExp(new IntValue(90)));
+        assertEquals(new BoolValue(true), exp.eval(new MyDictionary<>()));
+    }
+    @Test
+    void geTestFalse() throws MyException
+    {
+        IExp exp = new RelationalExp(RelOp.GE, new ValueExp(new IntValue(23)),new ValueExp(new IntValue(90)));
+        assertNotEquals(new BoolValue(true), exp.eval(new MyDictionary<>()));
+    }
+
+    @Test
+    void OpNotInteger()
+    {
+        IExp exp = new RelationalExp(RelOp.EQ, new ValueExp(new BoolValue(true)), new ValueExp(new IntValue(81)));
+        assertThrows(ExpressionException.class, () -> exp.eval(new MyDictionary<>()));
+    }
+
+
+}

@@ -13,8 +13,8 @@ public class StringValueTest {
     @BeforeEach
     void setUp()
     {
-        v1 = new StringValue("");
-        v2 = new StringValue("");
+        v1 = new StringValue("abc");
+        v2 = new StringValue("abc");
     }
 
     @Test
@@ -27,8 +27,15 @@ public class StringValueTest {
     @Test
     void hashCodeTest()
     {
-
         assertEquals(v1.hashCode(), v2.hashCode());
+    }
+
+    @Test
+    void notEqualTest()
+    {
+        StringValue v3 = new StringValue("a");
+        StringValue v4 = new StringValue("b");
+        assertNotEquals(v3,v4);
     }
 
     @Test

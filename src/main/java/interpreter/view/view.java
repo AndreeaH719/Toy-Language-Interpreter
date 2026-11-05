@@ -36,7 +36,7 @@ public class view {
                     case 3 -> Examples.EX3;
                     default -> throw new RuntimeException("unknown command");
                 };
-                PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), program);
+                PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(),new MyDictionary<>(), program);
                 Controller controller = new Controller(new Repository(state), true);
                 controller.allStep();
                 System.out.println("output: " + state.getOut());

@@ -20,7 +20,7 @@ public class PrintStmtTest {
     @BeforeEach
     void setUp()
     {
-        state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new NopStmt());
+        state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(),new MyDictionary<>(), new NopStmt());
     }
 
     @Test

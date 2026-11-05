@@ -4,6 +4,8 @@ import interpreter.exceptions.ADTException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 
@@ -38,5 +40,14 @@ public class MyListTest {
     void invalid_index()
     {
         assertThrows(ADTException.class, () -> list.get(0));
+    }
+
+    @Test
+    void toListTest()
+    {
+        list.add(8);
+        list.add(1);
+        list.add(12);
+        assertEquals(List.of(8,1,12), list.toList());
     }
 }

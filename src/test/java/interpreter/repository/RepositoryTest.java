@@ -14,7 +14,7 @@ public class RepositoryTest {
     @Test
     void get_current_program()
     {
-        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new NopStmt());
+        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new MyDictionary<>(), new NopStmt());
 
         Repository repo = new Repository(state);
         assertSame(state, repo.getCrtPrg());

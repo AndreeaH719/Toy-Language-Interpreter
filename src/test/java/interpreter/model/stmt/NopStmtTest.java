@@ -13,7 +13,7 @@ public class NopStmtTest {
     @Test
     void nop_test() throws MyException
     {
-        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new NopStmt());
+        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(),new MyDictionary<>(), new NopStmt());
         NopStmt stmt = new NopStmt();
         PrgState result = stmt.execute(state);
         assertSame(state, result);

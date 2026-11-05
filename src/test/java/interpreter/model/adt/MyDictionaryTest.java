@@ -4,7 +4,9 @@ import interpreter.exceptions.ADTException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class MyDictionaryTest {
@@ -36,4 +38,26 @@ public class MyDictionaryTest {
     {
         assertThrows(ADTException.class, () ->dictionary.lookup("a"));
     }
+
+    @Test
+    void removeTest() throws ADTException
+    {
+        dictionary.put("o", 81);
+        dictionary.remove("o");
+        assertFalse(dictionary.isDefined("o"));
+    }
+
+    @Test
+    void toMapTest()
+    {
+        dictionary.put("o", 1);
+        dictionary.put("p", 2);
+
+        Map<String, Integer> map = dictionary.toMap();
+        assertEquals(2, map.size());
+        assertEquals(1, map.get("o"));
+        assertEquals(2, map.get("p"));
+    }
 }
+
+

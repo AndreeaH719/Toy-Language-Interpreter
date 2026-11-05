@@ -11,23 +11,24 @@ public class PrgState {
     private IStack<IStmt> exeStack;
     private IDictionary<String, IValue> symTable;
     private IList<IValue> out;
-    //private IDictionary<StringValue, BufferedReader> fileTable;
+    private IDictionary<StringValue, BufferedReader> fileTable;
     private final IStmt originalProgram;
+
     public PrgState(IStack<IStmt> exeStack, IDictionary<String, IValue> symTable,
-                    IList<IValue> out,
-                 IStmt program) {
+                    IList<IValue> out, IDictionary<StringValue, BufferedReader> fileTable,
+                    IStmt program) {
         this.exeStack = exeStack;
         this.symTable = symTable;
         this.out = out;
-       // this.fileTable = fileTable;
+        this.fileTable = fileTable;
         this.originalProgram = program;
         exeStack.push(program);
     }
 
-    /*public static PrgState of(IStmt program)
+    public static PrgState of(IStmt program)
     {
         return new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new MyDictionary<>(), program);
-    }*/
+    }
 
     public IStack<IStmt> getExeStack()
     {
@@ -44,7 +45,7 @@ public class PrgState {
         return out;
     }
 
-    //public IDictionary<StringValue, BufferedReader> getFileTable() {return fileTable;}
+    public IDictionary<StringValue, BufferedReader> getFileTable() {return fileTable;}
 
     public IStmt getOriginalProgram()
     {
@@ -56,7 +57,7 @@ public class PrgState {
         this.exeStack = exeStack;
     }
 
-    public void setSymTabl(IDictionary<String, IValue> symTable)
+    public void setSymTable(IDictionary<String, IValue> symTable)
     {
         this.symTable = symTable;
     }
@@ -66,13 +67,22 @@ public class PrgState {
         this.out = out;
     }
 
-   // public void setFileTable(IDictionary<StringValue, BufferedReader> fileTable) {this.fileTable=fileTable;}
+    public void setFileTable(IDictionary<StringValue, BufferedReader> fileTable) {this.fileTable=fileTable;}
 
     @Override
     public String toString()
     {
         return "exeStack:\n" + exeStack + "\nsymTable:\n" + symTable
-                + "\nout:\n" + out + "\noriginalProgram:\n" + originalProgram;
+                + "\nout:\n" + out +
+                "\nfileTable:\n" + fileTable +
+                "\noriginalProgram:\n" + originalProgram;
+    }
+
+    public String toLogString()
+    {
+        return "exeStack:\n" + exeStack.toList() + "\nsymTable:\n" + symTable.toMap()
+                + "\nout:\n" + out.toList() +
+                "\nfileTable:\n" + fileTable.toMap() + "\n";
     }
 
 }

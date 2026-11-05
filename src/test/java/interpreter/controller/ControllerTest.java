@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ControllerTest {
     private static PrgState run(IStmt program) throws MyException {
         PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(),
-                new MyList<>(), program);
+                new MyList<>(), new MyDictionary<>(), program);
         new Controller(new Repository(state), false).allStep();
         return state;
     }
@@ -47,7 +47,7 @@ public class ControllerTest {
     void onestep_exptystack() throws MyException
     {
         PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(),
-                new MyList<>(), new NopStmt());
+                new MyList<>(),new MyDictionary<>(), new NopStmt());
         state.getExeStack().pop();
         Controller controller = new Controller(new Repository(state), false);
 
