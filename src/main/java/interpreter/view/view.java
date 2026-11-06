@@ -37,7 +37,7 @@ public class view {
                     default -> throw new RuntimeException("unknown command");
                 };
                 PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(),new MyDictionary<>(), program);
-                Controller controller = new Controller(new Repository(state), true);
+                Controller controller = new Controller(new Repository(state, "log1.txt"), true);
                 controller.allStep();
                 System.out.println("output: " + state.getOut());
             }catch(MyException e)
