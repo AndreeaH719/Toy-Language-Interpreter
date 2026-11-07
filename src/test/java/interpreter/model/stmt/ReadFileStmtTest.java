@@ -6,6 +6,7 @@ import interpreter.model.exp.ValueExp;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -30,6 +31,13 @@ public class ReadFileStmtTest {
     void setUp()
     {
         state = PrgState.of(new NopStmt());
+    }
+
+    @AfterEach
+    void tearDown() throws Exception {
+        for (var file : state.getFileTable().toMap().keySet()) {
+            state.getFileTable().lookup(file).close();
+        }
     }
 
     @Test
@@ -71,8 +79,10 @@ public class ReadFileStmtTest {
         Path file = tempDir.resolve("test.in");
         Files.writeString(file, "abc");
         StringValue fileName = new StringValue(file.toString());
-        state.getFileTable().put(fileName, new BufferedReader(new FileReader(file.toFile())));
-        IStmt stmt = new ReadFileStmt(new ValueExp(fileName), "a");;
+        ValueExp fileExp = new ValueExp(fileName);
+        new OpenRFileStmt(fileExp).execute(state);
+        //state.getFileTable().put(fileName, new BufferedReader(new FileReader(file.toFile())));
+        IStmt stmt = new ReadFileStmt(fileExp, "a");
         assertThrows(StatementException.class, () -> stmt.execute(state));
     }
 

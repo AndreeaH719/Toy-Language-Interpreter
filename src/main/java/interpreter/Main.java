@@ -1,10 +1,11 @@
 package interpreter;
 
+import interpreter.controller.Controller;
+import interpreter.model.PrgState;
 import interpreter.model.adt.IStack;
 import interpreter.model.stmt.IStmt;
-import interpreter.view.Examples;
-import interpreter.view.ExitCommand;
-import interpreter.view.view;
+import interpreter.repository.Repository;
+import interpreter.view.*;
 
 import javax.swing.text.View;
 import java.util.List;
@@ -14,5 +15,17 @@ public class Main {
     {
         List<IStmt> programs = List.of(Examples.EX1, Examples.EX2,
                 Examples.EX3, Examples.EX4, Examples.EX5);
+
+        TextMenu menu = new TextMenu();
+        menu.addCommand(new ExitCommand("0", "exit"));
+        for(int i = 0; i < programs.size(); i++)
+        {
+            IStmt program = programs.get(i);
+            var repo = new Repository(PrgState.of(program), "log" + (i+1) + ".txt");
+            var controller = new Controller(repo, true);
+            menu.addCommand(new RunExampleCommand(String.valueOf(i+1),
+                    program.toString(), controller));
+        }
+        menu.show();
     }
 }
