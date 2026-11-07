@@ -8,14 +8,22 @@ import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.StringReader;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 
 public class ReadFileStmtTest {
+
+    @TempDir
+    Path tempDir;
+
     private PrgState state;
 
     @BeforeEach
@@ -57,11 +65,13 @@ public class ReadFileStmtTest {
     }
 
     @Test
-    void lineNotInteger()
+    void lineNotInteger() throws Exception
     {
         state.getSymTable().put("a", new IntValue(0));
-        StringValue fileName = new StringValue("test.in");
-        state.getFileTable().put(fileName, new BufferedReader(new StringReader("abc")));
+        Path file = tempDir.resolve("test.in");
+        Files.writeString(file, "abc");
+        StringValue fileName = new StringValue(file.toString());
+        state.getFileTable().put(fileName, new BufferedReader(new FileReader(file.toFile())));
         IStmt stmt = new ReadFileStmt(new ValueExp(fileName), "a");;
         assertThrows(StatementException.class, () -> stmt.execute(state));
     }
@@ -70,8 +80,10 @@ public class ReadFileStmtTest {
     void ioError() throws Exception
     {
         state.getSymTable().put("a", new IntValue(0));
-        StringValue fileName = new StringValue("test.in");
-        BufferedReader reader = new BufferedReader(new StringReader("81"));
+        Path file = tempDir.resolve("test.in");
+        Files.writeString(file, "81");
+        StringValue fileName = new StringValue(file.toString());
+        BufferedReader reader = new BufferedReader(new FileReader(file.toFile()));
         reader.close();
         state.getFileTable().put(fileName, reader);
         IStmt stmt = new ReadFileStmt(new ValueExp(fileName), "a");;

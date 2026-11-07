@@ -10,13 +10,20 @@ import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.io.BufferedReader;
 import java.io.StringReader;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class OpenRFileStmtTest {
+
+    @TempDir
+    Path tempDir;
+
     private PrgState state;
 
     @BeforeEach
@@ -35,8 +42,10 @@ public class OpenRFileStmtTest {
     @Test
     void fAlreadyOpen() throws Exception
     {
-        StringValue fileName = new StringValue("test.in");
-        state.getFileTable().put(fileName, new BufferedReader(new StringReader("81\n12")));
+        Path file = tempDir.resolve("test.in");
+        Files.writeString(file, "81\n12");
+        StringValue fileName = new StringValue(file.toString());
+        state.getFileTable().put(fileName, new BufferedReader(new java.io.FileReader(file.toFile())));
 
         IStmt stmt = new OpenRFileStmt(new ValueExp(fileName));
 
@@ -46,7 +55,8 @@ public class OpenRFileStmtTest {
     @Test
     void fNotExist()
     {
-        IStmt stmt = new OpenRFileStmt(new ValueExp(new StringValue("not_exist.txt")));
+        Path file = tempDir.resolve("not_exist.txt");
+        IStmt stmt = new OpenRFileStmt(new ValueExp(new StringValue(file.toString())));
         assertThrows(StatementException.class, () -> stmt.execute(state));
     }
 }

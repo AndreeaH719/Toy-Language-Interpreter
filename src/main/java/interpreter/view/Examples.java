@@ -7,8 +7,10 @@ import interpreter.model.exp.VarExp;
 import interpreter.model.stmt.*;
 import interpreter.model.type.BoolType;
 import interpreter.model.type.IntType;
+import interpreter.model.type.StringType;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
+import interpreter.model.value.StringValue;
 
 public class Examples {
    public static final IStmt EX1 = new CompStmt(new VarDeclStmt("v", new IntType()),
@@ -31,4 +33,11 @@ public class Examples {
                                    new AssignStmt("v", new ValueExp(new IntValue(2))),
                                    new AssignStmt("v", new ValueExp(new IntValue(3)))),
                                    new PrintStmt(new VarExp("v"))))));
+
+   public static final IStmt EX4 = new CompStmt(new VarDeclStmt("varf", new StringType()), new CompStmt(new AssignStmt("varf", new ValueExp(new StringValue("test.in"))),
+           new CompStmt(new OpenRFileStmt(new VarExp("varf")),
+                   new CompStmt(new VarDeclStmt("varc", new IntType()),
+                           new CompStmt(new ReadFileStmt(new VarExp("varf"), "varc"), new CompStmt(
+                                   new PrintStmt(new VarExp("varc")),new CompStmt(new ReadFileStmt(new VarExp("varf"), "varc"),
+                                   new CompStmt(new PrintStmt(new VarExp("varc")), new CloseRFileStmt(new VarExp("varf"))))))))));
 }
