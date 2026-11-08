@@ -48,6 +48,12 @@ public class MyDictionaryTest {
     }
 
     @Test
+    void removeUndefinedKeyTest()
+    {
+        assertThrows(ADTException.class,  () -> dictionary.remove("o"));
+    }
+
+    @Test
     void toMapTest()
     {
         dictionary.put("o", 1);

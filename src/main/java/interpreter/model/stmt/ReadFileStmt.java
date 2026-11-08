@@ -38,7 +38,7 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
             throw new StatementException("readFile: " + e.getMessage());
         }catch(NumberFormatException e)
         {
-            throw new StatementException("readFile: cannot parse integer");
+            throw new StatementException("readFile: line is not an integer");
         }
         return state;
     }

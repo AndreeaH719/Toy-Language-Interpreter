@@ -41,6 +41,12 @@ public class StringValueTest {
     @Test
     void equalsTest()
     {
-        assertTrue(v1.equals(v2));
+        assertEquals(v1, v2);
+    }
+
+    @Test
+    void toStringTest()
+    {
+        assertEquals("\"abc\"", v1.toString());
     }
 }
