@@ -19,6 +19,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class OpenRFileStmtTest {
 
@@ -31,13 +32,6 @@ public class OpenRFileStmtTest {
     void setUp()
     {
         state = PrgState.of(new NopStmt());
-    }
-
-    @AfterEach
-    void tearDown() throws Exception {
-        for (var file : state.getFileTable().toMap().keySet()) {
-            state.getFileTable().lookup(file).close();
-        }
     }
 
     @Test
@@ -57,7 +51,7 @@ public class OpenRFileStmtTest {
         new OpenRFileStmt(f).execute(state);
 
         assertThrows(StatementException.class, () -> new OpenRFileStmt(f).execute(state));
-        //new CloseRFileStmt(f).execute(state);
+        new CloseRFileStmt(f).execute(state);
     }
 
     @Test
@@ -67,5 +61,19 @@ public class OpenRFileStmtTest {
         IStmt stmt = new OpenRFileStmt(new ValueExp(new StringValue(file.toString())));
         assertThrows(StatementException.class, () -> stmt.execute(state));
 
+    }
+
+    @Test
+    void addToFileTable() throws Exception
+    {
+        Path file = tempDir.resolve("test.in");
+        Files.writeString(file, "81\n");
+
+        StringValue fileName = new StringValue(file.toString());
+        ValueExp exp = new ValueExp(fileName);
+        new OpenRFileStmt(new ValueExp(fileName)).execute(state);
+        assertTrue(state.getFileTable().isDefined(fileName));
+
+        new CloseRFileStmt(exp).execute(state);
     }
 }

@@ -29,12 +29,7 @@ public class FileStmtTest {
         state = PrgState.of(new NopStmt());
         new VarDeclStmt("x", new IntType()).execute(state);
     }
-    @AfterEach
-    void tearDown() throws Exception {
-        for(var f : state.getFileTable().toMap().keySet()) {
-            state.getFileTable().lookup(f).close();
-        }
-    }
+
     @Test
     void readGivesTheNextNumberThenZeroAtTheEnd() throws MyException {
         new OpenRFileStmt(file).execute(state);
@@ -42,11 +37,13 @@ public class FileStmtTest {
         assertEquals(new IntValue(7), state.getSymTable().lookup("x"));
         new ReadFileStmt(file, "x").execute(state);
         assertEquals(new IntValue(0), state.getSymTable().lookup("x"));
+        new CloseRFileStmt(file).execute(state);
     }
     @Test
     void openingTheSameFileTwiceThrows() throws MyException {
         new OpenRFileStmt(file).execute(state);
         assertThrows(StatementException.class,
                 () -> new OpenRFileStmt(file).execute(state));
+        new CloseRFileStmt(file).execute(state);
     }
 }

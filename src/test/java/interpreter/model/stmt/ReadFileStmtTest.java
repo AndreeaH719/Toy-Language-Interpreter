@@ -33,12 +33,6 @@ public class ReadFileStmtTest {
         state = PrgState.of(new NopStmt());
     }
 
-    @AfterEach
-    void tearDown() throws Exception {
-        for (var file : state.getFileTable().toMap().keySet()) {
-            state.getFileTable().lookup(file).close();
-        }
-    }
 
     @Test
     void varNotDecl()
@@ -81,9 +75,9 @@ public class ReadFileStmtTest {
         StringValue fileName = new StringValue(file.toString());
         ValueExp fileExp = new ValueExp(fileName);
         new OpenRFileStmt(fileExp).execute(state);
-        //state.getFileTable().put(fileName, new BufferedReader(new FileReader(file.toFile())));
         IStmt stmt = new ReadFileStmt(fileExp, "a");
         assertThrows(StatementException.class, () -> stmt.execute(state));
+        new CloseRFileStmt(fileExp).execute(state);
     }
 
     @Test
