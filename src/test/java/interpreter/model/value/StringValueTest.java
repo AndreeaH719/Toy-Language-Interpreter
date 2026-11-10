@@ -20,8 +20,7 @@ public class StringValueTest {
     @Test
     void same_value_type()
     {
-        StringValue v = new StringValue("");
-        assertEquals(new StringType(), v.getType());
+        assertEquals(new StringType(), v1.getType());
     }
 
     @Test
