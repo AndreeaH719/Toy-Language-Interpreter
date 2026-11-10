@@ -79,4 +79,27 @@ public class ControllerTest {
         assertTrue(0 <= a && a < b && b < c && c < d);
     }
 
+    @Test
+    void printZeroTest() throws Exception
+    {
+        Path in = dir.resolve("test.in");
+        Files.writeString(in, "");
+        PrgState s = run(Examples.fileExample(in.toString()));
+
+        assertEquals(2, s.getOut().size());
+        assertEquals(new IntValue(0), s.getOut().get(0));
+        assertEquals(new IntValue(0), s.getOut().get(1));
+
+        assertTrue(s.getFileTable().toMap().isEmpty());
+    }
+
+    @Test
+    void example5Test() throws MyException
+    {
+        PrgState state = run(Examples.EX5);
+        assertTrue(state.getExeStack().isEmpty());
+        assertEquals(1, state.getOut().size());
+        assertEquals(new IntValue(5), state.getOut().get(0));
+    }
+
 }
