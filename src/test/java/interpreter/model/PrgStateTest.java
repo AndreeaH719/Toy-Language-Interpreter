@@ -17,8 +17,7 @@ public class PrgStateTest {
     @Test
     void setter_getters()
     {
-        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new MyDictionary<>(), new NopStmt());
-
+        PrgState state = PrgState.of(new NopStmt());
         IStack<IStmt> stack = new MyStack<>();
         IDictionary<String, IValue> dict = new MyDictionary<>();
         IList<IValue> list = new MyList<>();

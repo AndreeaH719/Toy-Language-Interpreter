@@ -4,6 +4,7 @@ import interpreter.controller.Controller;
 import interpreter.exceptions.MyException;
 import interpreter.model.PrgState;
 import interpreter.model.adt.MyDictionary;
+import interpreter.model.adt.MyHeap;
 import interpreter.model.adt.MyList;
 import interpreter.model.adt.MyStack;
 import interpreter.model.stmt.IStmt;
@@ -36,7 +37,7 @@ public class view {
                     case 3 -> Examples.EX3;
                     default -> throw new RuntimeException("unknown command");
                 };
-                PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(),new MyDictionary<>(), program);
+                PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(),new MyDictionary<>(),new MyHeap(), program);
                 Controller controller = new Controller(new Repository(state, "log1.txt"), true);
                 controller.allStep();
                 System.out.println("output: " + state.getOut());

@@ -3,6 +3,7 @@ package interpreter.model.stmt;
 import interpreter.exceptions.ExpressionException;
 import interpreter.model.PrgState;
 import interpreter.model.adt.MyDictionary;
+import interpreter.model.adt.MyHeap;
 import interpreter.model.adt.MyList;
 import interpreter.model.adt.MyStack;
 import interpreter.model.exp.ArithExp;
@@ -20,7 +21,7 @@ public class PrintStmtTest {
     @BeforeEach
     void setUp()
     {
-        state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(),new MyDictionary<>(), new NopStmt());
+        state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(),new MyDictionary<>(), new MyHeap(), new NopStmt());
     }
 
     @Test

@@ -1,4 +1,3 @@
-/*
 package interpreter.model.adt;
 
 import interpreter.exceptions.ADTException;
@@ -12,6 +11,5 @@ public interface IHeap {
     void update(int address, IValue value) throws ADTException;
     boolean isDefined(int address);
     Map<Integer, IValue> getContent();
-    void setContent(Map)
+    void setContent(Map<Integer, IValue> content);
 }
-*/
