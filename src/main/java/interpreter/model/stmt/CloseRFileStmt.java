@@ -13,7 +13,8 @@ public record CloseRFileStmt(IExp exp) implements IStmt{
     public PrgState execute(PrgState state) throws MyException
     {
         var symTable = state.getSymTable();
-        if(!(exp.eval(symTable) instanceof StringValue fileName))
+        var heap = state.getHeap();
+        if(!(exp.eval(symTable,heap) instanceof StringValue fileName))
             throw new StatementException("closeRFile: " + exp + " is not a string");
         var fileTable = state.getFileTable();
         if(!fileTable.isDefined(fileName))
