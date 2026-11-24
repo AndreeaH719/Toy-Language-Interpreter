@@ -7,10 +7,11 @@ import interpreter.model.exp.IExp;
 import interpreter.model.value.StringValue;
 
 import java.io.IOException;
+import java.util.Optional;
 
 public record CloseRFileStmt(IExp exp) implements IStmt{
     @Override
-    public PrgState execute(PrgState state) throws MyException
+    public Optional<PrgState> execute(PrgState state) throws MyException
     {
         var symTable = state.getSymTable();
         var heap = state.getHeap();
@@ -26,7 +27,7 @@ public record CloseRFileStmt(IExp exp) implements IStmt{
         }catch(IOException e){
             throw new StatementException("closeRFile: " + e.getMessage());
         }
-        return state;
+        return Optional.empty();
     }
 
     @Override

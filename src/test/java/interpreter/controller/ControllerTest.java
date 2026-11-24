@@ -58,7 +58,7 @@ public class ControllerTest {
         PrgState state = PrgState.of(new NopStmt());
         Controller controller = new Controller(new Repository(state, "test.log"), false);
         state.getExeStack().pop();
-        assertThrows(StatementException.class, () -> controller.oneStep(state));
+        assertThrows(StatementException.class, () -> state.oneStep());
     }
 
     @Test

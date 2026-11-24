@@ -23,7 +23,7 @@ public class RepositoryTest {
         PrgState state = PrgState.of(new NopStmt());
 
         Repository repo = new Repository(state, dir.resolve("log.txt").toString());
-        assertSame(state, repo.getCrtPrg());
+        assertSame(state, repo.getPrgList().getFirst());
     }
 
     @Test
@@ -32,7 +32,7 @@ public class RepositoryTest {
         PrgState state = PrgState.of(new NopStmt());
         Repository repo = new Repository(state, dir.resolve("log.txt").toString());
 
-        repo.logPrgStateExec();
+        repo.logPrgStateExec(state);
 
         String log = Files.readString(dir.resolve("log.txt"));
 

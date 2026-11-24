@@ -8,15 +8,19 @@ import interpreter.model.adt.MyList;
 import interpreter.model.adt.MyStack;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class NopStmtTest {
     @Test
     void nop_test() throws MyException
     {
-        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(),new MyDictionary<>(),  new MyHeap(), new NopStmt());
+        PrgState state = PrgState.of(new NopStmt());
         NopStmt stmt = new NopStmt();
-        PrgState result = stmt.execute(state);
-        assertSame(state, result);
+        Optional<PrgState> result = stmt.execute(state);
+
+        assertTrue(result.isEmpty());
     }
 }

@@ -24,24 +24,18 @@ public class Controller {
         if(displayflag) System.out.println(state);
     }
 
-    public PrgState oneStep(PrgState state) throws MyException {
-        var stack = state.getExeStack();
-        if (stack.isEmpty()) throw new StatementException("program state stack is empty");
-        IStmt crtStmt = stack.pop();
-        return crtStmt.execute(state);
-    }
 
     public void allStep() throws MyException {
-        PrgState prg = repo.getCrtPrg();
-        repo.logPrgStateExec();
+        PrgState prg = repo.getPrgList().getFirst();
+        repo.logPrgStateExec(prg);
         //display(prg);
         while (!prg.getExeStack().isEmpty()) {
-            oneStep(prg);
-            repo.logPrgStateExec();
+            prg.oneStep();
+            repo.logPrgStateExec(prg);
             prg.getHeap().setContent(safeGarbageCollector(
                     getAddrFromSymTable(prg.getSymTable().toMap().values()),
                     prg.getHeap().getContent()));
-            repo.logPrgStateExec();
+            repo.logPrgStateExec(prg);
             display(prg);
         }
     }
