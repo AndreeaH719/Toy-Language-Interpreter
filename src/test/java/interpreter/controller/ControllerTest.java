@@ -102,4 +102,17 @@ public class ControllerTest {
         assertEquals(new IntValue(5), state.getOut().get(0));
     }
 
+    @Test
+    void example11ForkTest() throws MyException, InterruptedException
+    {
+        PrgState state = run(Examples.EX11);
+
+        assertTrue(state.getExeStack().isEmpty());
+
+        assertEquals(4, state.getOut().size());
+
+        assertTrue(state.getOut().toList().contains(new IntValue(10)));
+        assertTrue(state.getOut().toList().contains(new IntValue(32)));
+    }
+
 }
