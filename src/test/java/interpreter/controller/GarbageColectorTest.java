@@ -12,6 +12,9 @@ import interpreter.repository.Repository;
 import interpreter.view.Examples;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+
+import javax.imageio.metadata.IIOMetadataNode;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.nio.file.Path;
@@ -34,7 +37,7 @@ public class GarbageColectorTest {
         Map<Integer, IValue> kept = GarbageCollector.safeGarbageCollector(roots, heap);
         assertEquals(Set.of(1, 2, 3), kept.keySet());
     }
-    private PrgState run (IStmt program) throws MyException {
+    private PrgState run (IStmt program) throws MyException, InterruptedException {
         PrgState state = PrgState.of(program);
         var repo = new Repository(state, dir.resolve("log.txt").toString());
         new Controller(repo, false).allStep();
