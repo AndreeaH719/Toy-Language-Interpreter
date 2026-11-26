@@ -64,6 +64,39 @@ public class MyDictionaryTest {
         assertEquals(1, map.get("o"));
         assertEquals(2, map.get("p"));
     }
+
+    @Test
+    void copyTest() throws ADTException
+    {
+        MyDictionary<String, Integer> d = new MyDictionary<>();
+        d.put("o",81);
+        d.put("p",9);
+        IDictionary<String, Integer>  d1 = d.copy();
+        d1.update("o", 1);
+        assertEquals(81, d.lookup("o"));
+        assertEquals(1, d1.lookup("o"));
+    }
+
+    @Test
+    void concurrentTest() throws InterruptedException
+    {
+        MyDictionary<Integer, Integer> d = new MyDictionary<>();
+        Thread t1 = new Thread(() ->{
+            for(int i = 0;i < 100; i++)
+                d.put(i,i);
+        });
+        Thread t2 = new Thread(() ->{
+            for(int i = 100;i < 200; i++)
+                d.put(i,i);
+        });
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+
+        assertEquals(200, d.toMap().size());
+
+    }
 }
 
 

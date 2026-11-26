@@ -11,7 +11,7 @@ public class MyHeap implements IHeap{
     private int nextFree = 1;
 
     @Override
-    public int allocate(IValue value)
+    public synchronized int allocate(IValue value)
     {
         int address = nextFree++;
         heap.put(address,value);
@@ -25,7 +25,7 @@ public class MyHeap implements IHeap{
     }
 
     @Override
-    public IValue get(int address) throws ADTException
+    public synchronized IValue get(int address) throws ADTException
     {
         if(!heap.containsKey(address))
             throw new ADTException(address + "is not defined");
@@ -33,7 +33,7 @@ public class MyHeap implements IHeap{
     }
 
     @Override
-    public void update(int address, IValue value) throws ADTException
+    public synchronized void update(int address, IValue value) throws ADTException
     {
         if(!heap.containsKey(address))
             throw new ADTException(address + "is not defined");

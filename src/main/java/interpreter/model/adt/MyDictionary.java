@@ -51,6 +51,17 @@ public class MyDictionary<K, V> implements IDictionary<K,V>{
     }
 
     @Override
+    public IDictionary<K,V> copy()
+    {
+         MyDictionary<K,V> copyDictionary = new MyDictionary<>();
+         for(Map.Entry<K,V> entry:dictionary.entrySet())
+         {
+             copyDictionary.put(entry.getKey(), entry.getValue());
+         }
+         return copyDictionary;
+    }
+
+    @Override
     public String toString()
     {
         return dictionary.toString();

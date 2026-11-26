@@ -50,4 +50,25 @@ public class MyListTest {
         list.add(12);
         assertEquals(List.of(8,1,12), list.toList());
     }
+
+    @Test
+    void concurrentTest() throws InterruptedException
+    {
+       MyList<Integer> d = new MyList<>();
+        Thread t1 = new Thread(() ->{
+            for(int i = 0;i < 100; i++)
+                d.add(i);
+        });
+        Thread t2 = new Thread(() ->{
+            for(int i = 0;i < 100; i++)
+                d.add(i);
+        });
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+
+        assertEquals(200, d.toList().size());
+
+    }
 }
