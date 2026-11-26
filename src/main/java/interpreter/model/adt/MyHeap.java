@@ -19,7 +19,7 @@ public class MyHeap implements IHeap{
     }
 
     @Override
-    public void setContent(Map<Integer, IValue> content)
+    public synchronized void setContent(Map<Integer, IValue> content)
     {
         heap = new HashMap<>(content);
     }
@@ -42,19 +42,19 @@ public class MyHeap implements IHeap{
     }
 
     @Override
-    public boolean isDefined(int address)
+    public synchronized boolean isDefined(int address)
     {
         return heap.containsKey(address);
     }
 
     @Override
-    public Map<Integer, IValue> getContent()
+    public  synchronized Map<Integer, IValue> getContent()
     {
         return Map.copyOf(heap);
     }
 
     @Override
-    public String toString()
+    public synchronized String toString()
     {
         return heap.toString();
     }

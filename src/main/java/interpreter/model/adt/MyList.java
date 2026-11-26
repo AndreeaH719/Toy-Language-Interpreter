@@ -9,13 +9,13 @@ public class MyList<T> implements IList<T>{
     private final ArrayList<T> list = new ArrayList<>();
 
     @Override
-    public void add(T element)
+    public synchronized void add(T element)
     {
         list.add(element);
     }
 
     @Override
-    public T get(int p) throws ADTException
+    public synchronized T get(int p) throws ADTException
     {
         if(p >= list.size() || p < 0)
             throw new ADTException("the positon is invalid");
@@ -23,19 +23,19 @@ public class MyList<T> implements IList<T>{
     }
 
     @Override
-    public int size()
+    public synchronized int size()
     {
         return list.size();
     }
 
     @Override
-    public List<T> toList()
+    public synchronized List<T> toList()
     {
         return List.copyOf(list);
     }
 
     @Override
-    public String toString()
+    public synchronized String toString()
     {
         return list.toString();
     }
