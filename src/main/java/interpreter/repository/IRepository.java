@@ -8,6 +8,5 @@ import java.util.List;
 public interface IRepository {
     List<PrgState> getPrgList();
     void setPrgList(List<PrgState> prgList);
-    //PrgState getCrtPrg();
     void logPrgStateExec(PrgState state) throws MyException;
 }
