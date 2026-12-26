@@ -2,8 +2,13 @@ package interpreter.model.stmt;
 
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.IDictionary;
 import interpreter.model.exp.IExp;
+import interpreter.model.type.IType;
+import interpreter.model.type.IntType;
+import interpreter.model.type.StringType;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
 
@@ -43,6 +48,19 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
             throw new StatementException("readFile: line is not an integer");
         }
         return Optional.empty();
+    }
+
+    @Override
+    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException
+    {
+        if(!typeEnv.isDefined(varName))
+            throw new TypeCheckException("rd: variable " + varName + " is not declared");
+        if(!exp.typecheck(typeEnv).equals(new StringType()))
+            throw new TypeCheckException("rd: expression " + exp + " is not a string");
+        IType typeVar = typeEnv.lookup(varName);
+        if(!typeVar.equals(new IntType()))
+            throw new TypeCheckException("rd: variable " + varName + " is not an int");
+        return typeEnv;
     }
 
     @Override
